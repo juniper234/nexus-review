@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f5eb"><title>ChargedUp Nexus | Private preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5eb;color:#172e23;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:40rem;margin:clamp(4rem,19vh,12rem) auto;padding:0 1.5rem}
+small{font-weight:650;color:#3d5748}h1{font-size:clamp(2.5rem,8vw,4rem);line-height:1.05;letter-spacing:-.055em;margin:.65rem 0 1.1rem}
+p{max-width:33rem;margin:0;color:#3d5044}hr{border:0;border-top:2px solid #778e56;margin:0 0 1.2rem;width:3rem}
+</style></head><body><main><hr><small>ChargedUp Nexus</small><h1>Private preview</h1>
+<p id="status" role="status">Open the full review link you received to view this demo.</p>
+<noscript>Enable JavaScript to open the review link.</noscript></main>
+<script>
+(async () => {
+  const status = document.querySelector("#status");
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  let keyString = fragment.get("key");
+  const sessionName = "nexus-review-key:" + location.pathname;
+  if (keyString !== null) {
+    history.replaceState(null, "", location.pathname + location.search + "#explore");
+  } else {
+    try { keyString = sessionStorage.getItem(sessionName); } catch {}
+  }
+  if (!keyString) return;
+  status.textContent = "Opening your preview…";
+  try {
+    if (!/^[\w-]{43}$/.test(keyString)) throw new Error("Invalid key");
+    const b64 = keyString.replace(/-/g, "+").replace(/_/g, "/");
+    const keyBytes = Uint8Array.from(atob(b64), char => char.charCodeAt(0));
+    const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+    const response = await fetch("./preview.bin", { credentials: "omit" });
+    if (!response.ok) throw new Error("Download failed");
+    const sealed = new Uint8Array(await response.arrayBuffer());
+    const compressed = await crypto.subtle.decrypt(
+      {name: "AES-GCM", iv: sealed.subarray(0, 12)}, key, sealed.subarray(12)
+    );
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const html = await new Response(stream).text();
+    try { sessionStorage.setItem(sessionName, keyString); } catch {}
+    document.open();
+    document.write(html);
+    document.close();
+  } catch {
+    status.textContent = "The preview could not open. Reopen the full review link you received.";
+  }
+})();
+</script></body></html>
