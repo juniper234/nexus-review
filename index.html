@@ -12,7 +12,7 @@ p{max-width:33rem;margin:0;color:#3d5044}hr{border:0;border-top:2px solid #778e5
 <p id="status" role="status">Open the full review link you received to view this demo.</p>
 <noscript>Enable JavaScript to open the review link.</noscript></main>
 <script>
-(async () => {
+async function unlockPreview() {
   const status = document.querySelector("#status");
   const fragment = new URLSearchParams(location.hash.slice(1));
   let keyString = fragment.get("key");
@@ -44,5 +44,9 @@ p{max-width:33rem;margin:0;color:#3d5044}hr{border:0;border-top:2px solid #778e5
   } catch {
     status.textContent = "The preview could not open. Reopen the full review link you received.";
   }
-})();
+}
+window.addEventListener("hashchange", () => {
+  if (new URLSearchParams(location.hash.slice(1)).has("key")) unlockPreview();
+});
+unlockPreview();
 </script></body></html>
