@@ -23,11 +23,26 @@ p{max-width:33rem;margin:0;color:#3d5044}
 }
 .nx-lockup .nx-product-name {
   margin-inline-end: 1.7%;
-  font: 600 13px/1.05 Poppins, Arial, sans-serif;
+  font: 700 16px/1.05 Poppins, Arial, sans-serif;
   letter-spacing: .035em;
 }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .nx-lockup .nx-product-name {
+    background-image: linear-gradient(to right, #d9a441, #5b9bd5);
+    background-image: linear-gradient(to right in oklab, #d9a441, #5b9bd5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .nx-lockup .nx-product-name {
+    background-image: none;
+    color: CanvasText;
+  }
+}
 .preview-logo {width:150px;color:#172e23}
-</style></head><body><main><span class="nx-lockup preview-logo"><img src="./chargedup.png" width="1754" height="360" alt="ChargedUp"><span class="nx-product-name">Nexus</span></span><h1>Private preview</h1>
+</style></head><body><main><span class="nx-lockup preview-logo"><img src="./chargedup.png" width="1754" height="360" alt="ChargedUp"><span class="nx-product-name">nexus</span></span><h1>Private preview</h1>
 <p id="status" role="status">Open the full review link you received to view this demo.</p>
 <noscript>Enable JavaScript to open the review link.</noscript></main>
 <script>
