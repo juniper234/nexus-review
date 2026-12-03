@@ -8,41 +8,18 @@
 main{max-width:40rem;margin:clamp(4rem,19vh,12rem) auto;padding:0 1.5rem}
 h1{font-size:clamp(2.5rem,8vw,4rem);line-height:1.05;letter-spacing:-.055em;margin:.65rem 0 1.1rem}
 p{max-width:33rem;margin:0;color:#3d5044}
-.nx-lockup {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex: none;
-  vertical-align: middle;
-  color: #f1f4f7;
+.preview-logo {
+  width: min(100%, 12.5rem);
+  padding: .85rem 1rem;
+  border-radius: .5rem;
+  background: #0c0b3c;
 }
-.nx-lockup img {
+.preview-logo img {
   display: block;
   width: 100%;
   height: auto;
 }
-.nx-lockup .nx-product-name {
-  margin-inline-end: 1.7%;
-  font: 700 16px/1.05 Poppins, Arial, sans-serif;
-  letter-spacing: .035em;
-}
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .nx-lockup .nx-product-name {
-    background-image: linear-gradient(to right, #d9a441, #5b9bd5);
-    background-image: linear-gradient(to right in oklab, #d9a441, #5b9bd5);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-@media (forced-colors: active) {
-  .nx-lockup .nx-product-name {
-    background-image: none;
-    color: CanvasText;
-  }
-}
-.preview-logo {width:150px;color:#172e23}
-</style></head><body><main><span class="nx-lockup preview-logo"><img src="./chargedup.png" width="1754" height="360" alt="ChargedUp"><span class="nx-product-name">nexus</span></span><h1>Private preview</h1>
+</style></head><body><main><div class="preview-logo"><img src="./chargedup.png" width="1560" height="368" alt="ChargedUp Nexus"></div><h1>Private preview</h1>
 <p id="status" role="status">Open the full review link you received to view this demo.</p>
 <noscript>Enable JavaScript to open the review link.</noscript></main>
 <script>
